@@ -1,0 +1,23 @@
+{
+  "name": "advent-ics-midnight-js",
+  "version": "1.0.0",
+  "description": "Zero-dependency vanilla JS utilities for local-midnight Advent calendar door unlocks and RFC 5545 .ics daily reminder generation.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "advent-calendar",
+    "ics",
+    "icalendar",
+    "midnight",
+    "vanilla-js",
+    "zero-dependency"
+  ],
+  "homepage": "https://calendrieraventenligne.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sunrain113/advent-ics-midnight-js"
+  },
+  "license": "MIT"
+}
