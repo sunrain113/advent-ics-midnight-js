@@ -3,12 +3,16 @@
 Tiny, zero-dependency vanilla JavaScript utilities for:
 1. **Timezone-safe local-midnight door unlocks** (`parseIsoDate`, `computeDoorUnlockState`) with automatic past-date catch-up when a countdown starts mid-month or spans year boundaries.
 2. **RFC 5545 `.ics` daily reminder generation** (`escapeIcsText`, `foldIcsLine`, `buildDailyAdventIcs`) with CRLF line endings, UTF-8-safe 75-octet line folding, and morning `VALARM` triggers compatible with Apple Calendar, Google Calendar, and Outlook.
+3. **Split free/paid credit pre-check** (`canStartPaidAction`) so zero-balance guests see an instant explanation instead of waiting on a slow `401` round-trip.
+4. **Delegated capture-phase `<audio>` playback mutex** (`attachAudioMutex`) so multiple lazy-loaded `preload="none"` audio previews never play over each other.
 
 ## Used in Production
 
 Extracted from the core browser utilities powering **[Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** — a free, no-signup French online Advent calendar & countdown studio.
 
 Related guides & comparisons:
+- [Idées de 24 cases pour un calendrier de l'Avent en ligne](https://calendrieraventenligne.com/idees-cases)
+- [Calendrier de l'Avent collaboratif entre amis](https://calendrieraventenligne.com/entre-amis)
 - [Comparatif des outils de calendrier de l'Avent en ligne (2026)](https://calendrieraventenligne.com/comparatif)
 - [Calendrier de l'Avent digital entreprise & équipe](https://calendrieraventenligne.com/entreprise)
 - [Guide de création sur mobile iPhone / Android et PC](https://calendrieraventenligne.com/comment-creer)
@@ -19,6 +23,8 @@ Related guides & comparisons:
 const {
   computeDoorUnlockState,
   buildDailyAdventIcs,
+  canStartPaidAction,
+  attachAudioMutex,
 } = require('./index.js');
 
 // 1. Check which doors are open right now in the recipient's local timezone
@@ -36,6 +42,13 @@ const icsContent = buildDailyAdventIcs({
   count: 24,
   alarmHour: 9,
 });
+
+// 3. Synchronously pre-check purchased credits before firing a paid AI request
+const gate = canStartPaidAction({ meLoaded: true, paidCredits: 0, cost: 5 });
+// -> { allowed: false, reason: 'not_enough_credits', missing: 5 }
+
+// 4. Coordinate multiple lazy <audio preload="none"> previews inside a root node
+// const detach = attachAudioMutex(document.querySelector('#studio-root'));
 ```
 
 ## Run Tests
@@ -44,7 +57,7 @@ const icsContent = buildDailyAdventIcs({
 node test.js
 ```
 
-Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-December catch-up unlocking, Dec-to-Jan year rollovers, custom `7`/`12`/`24`/`25` counts, RFC 5545 text escaping + UTF-8 octet folding + `CRLF` line endings, and invalid date rejection.
+Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-December catch-up unlocking, Dec-to-Jan year rollovers, custom `7`/`12`/`24`/`25` counts, RFC 5545 text escaping + UTF-8 octet folding + `CRLF` line endings, invalid date rejection, split credit pre-checks (`canStartPaidAction`), and capture-phase `<audio>` playback mutual exclusion (`attachAudioMutex`).
 
 ## License
 
