@@ -185,6 +185,73 @@ function buildDailyAdventIcs({
   return `${lines.join('\r\n')}\r\n`;
 }
 
+/**
+ * Synchronous pre-check for paid actions when an app splits local free credits
+ * from server-verified purchased credits. Avoids making zero-balance guests wait
+ * for a slow HTTP 401/402 round-trip while gracefully deferring to server
+ * validation if session hydration has not completed yet.
+ *
+ * @param {object} [options]
+ * @param {boolean} [options.meLoaded=true] - Whether the server credit balance is hydrated.
+ * @param {number} [options.paidCredits=0] - Current server-verified paid credit balance.
+ * @param {number} [options.cost=0] - Required paid credit cost for the action.
+ * @returns {{allowed: boolean, reason: 'ok' | 'pending_hydration' | 'not_enough_credits', missing: number}}
+ */
+function canStartPaidAction({ meLoaded = true, paidCredits = 0, cost = 0 } = {}) {
+  const numericCost = Number(cost);
+  if (!Number.isFinite(numericCost) || numericCost < 0) {
+    throw new RangeError(`Expected non-negative finite cost, got "${cost}"`);
+  }
+  if (!meLoaded) {
+    return { allowed: true, reason: 'pending_hydration', missing: 0 };
+  }
+  const numericBalance = Number.isFinite(Number(paidCredits)) ? Number(paidCredits) : 0;
+  if (numericBalance < numericCost) {
+    return {
+      allowed: false,
+      reason: 'not_enough_credits',
+      missing: Math.max(0, numericCost - numericBalance),
+    };
+  }
+  return { allowed: true, reason: 'ok', missing: 0 };
+}
+
+/**
+ * Attach a delegated capture-phase `<audio>` playback mutex to a root container.
+ * Because HTMLMediaElement `play` events do not bubble, capture phase (`true`)
+ * is required so playing any audio preview automatically pauses sibling players.
+ *
+ * @param {{addEventListener: Function, removeEventListener?: Function, querySelectorAll: Function}} root
+ * @returns {() => void} Detach function that removes the capture listener.
+ */
+function attachAudioMutex(root) {
+  if (!root || typeof root.addEventListener !== 'function' || typeof root.querySelectorAll !== 'function') {
+    throw new TypeError('Expected a DOM container implementing addEventListener and querySelectorAll');
+  }
+  const onPlay = (event) => {
+    const target = event && event.target;
+    if (!target || String(target.tagName || '').toUpperCase() !== 'AUDIO') {
+      return;
+    }
+    const players = root.querySelectorAll('audio');
+    for (const audioEl of players) {
+      if (audioEl !== target && typeof audioEl.pause === 'function') {
+        try {
+          audioEl.pause();
+        } catch (_) {
+          // Ignore media pause errors on detached or uninitialized nodes.
+        }
+      }
+    }
+  };
+  root.addEventListener('play', onPlay, true);
+  return function detachAudioMutex() {
+    if (typeof root.removeEventListener === 'function') {
+      root.removeEventListener('play', onPlay, true);
+    }
+  };
+}
+
 module.exports = {
   parseIsoDate,
   formatLocalIsoDate,
@@ -192,4 +259,6 @@ module.exports = {
   escapeIcsText,
   foldIcsLine,
   buildDailyAdventIcs,
+  canStartPaidAction,
+  attachAudioMutex,
 };
