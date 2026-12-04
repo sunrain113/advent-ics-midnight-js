@@ -7,6 +7,8 @@ const {
   escapeIcsText,
   foldIcsLine,
   buildDailyAdventIcs,
+  canStartPaidAction,
+  attachAudioMutex,
 } = require('./index.js');
 
 // 1. Exact local-midnight unlock boundary (23:59:59 locked vs 00:00:00 unlocked)
@@ -92,4 +94,76 @@ for (const count of [7, 12, 24, 25]) {
   assert.throws(() => computeDoorUnlockState({ startDate: '2026-12-01', count: 0 }), RangeError);
 }
 
-console.log('All 6 advent-ics-midnight-js test groups passed.');
+// 7. Split credit wallet pre-check (canStartPaidAction)
+{
+  assert.deepEqual(
+    canStartPaidAction({ meLoaded: false, paidCredits: 0, cost: 5 }),
+    { allowed: true, reason: 'pending_hydration', missing: 0 },
+  );
+  assert.deepEqual(
+    canStartPaidAction({ meLoaded: true, paidCredits: 2, cost: 5 }),
+    { allowed: false, reason: 'not_enough_credits', missing: 3 },
+  );
+  assert.deepEqual(
+    canStartPaidAction({ meLoaded: true, paidCredits: 5, cost: 5 }),
+    { allowed: true, reason: 'ok', missing: 0 },
+  );
+  assert.deepEqual(
+    canStartPaidAction({ meLoaded: true, paidCredits: 15, cost: 5 }),
+    { allowed: true, reason: 'ok', missing: 0 },
+  );
+  assert.throws(() => canStartPaidAction({ meLoaded: true, paidCredits: 5, cost: -1 }), RangeError);
+}
+
+// 8. Capture-phase <audio> playback mutex (attachAudioMutex)
+{
+  let captured = false;
+  let activeListener = null;
+  let pausedIds = [];
+  const makeAudio = (id) => ({
+    id,
+    tagName: 'AUDIO',
+    pause() {
+      pausedIds.push(id);
+    },
+  });
+  const a1 = makeAudio('inline');
+  const a2 = makeAudio('dialog');
+  const a3 = makeAudio('spotlight');
+
+  const fakeRoot = {
+    addEventListener(type, fn, useCapture) {
+      assert.equal(type, 'play');
+      captured = Boolean(useCapture);
+      activeListener = fn;
+    },
+    removeEventListener(type, fn, useCapture) {
+      if (type === 'play' && fn === activeListener && Boolean(useCapture) === true) {
+        activeListener = null;
+      }
+    },
+    querySelectorAll(selector) {
+      assert.equal(selector, 'audio');
+      return [a1, a2, a3];
+    },
+  };
+
+  const detach = attachAudioMutex(fakeRoot);
+  assert.equal(captured, true, 'Must register listener in capture phase');
+
+  // Playing a2 pauses a1 and a3, never a2 itself
+  activeListener({ target: a2 });
+  assert.deepEqual(pausedIds, ['inline', 'spotlight']);
+
+  // Non-audio targets are ignored
+  pausedIds = [];
+  activeListener({ target: { tagName: 'VIDEO' } });
+  assert.deepEqual(pausedIds, []);
+
+  // Detach removes the capture listener
+  detach();
+  assert.equal(activeListener, null);
+  assert.throws(() => attachAudioMutex(null), TypeError);
+}
+
+console.log('All 8 advent-ics-midnight-js test groups passed.');
