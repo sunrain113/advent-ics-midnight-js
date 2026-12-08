@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>advent-ics-midnight-js — Zero-DB Secret Santa & Midnight ICS Playground</title>
+  <meta name="description" content="Interactive browser playground for constraint-aware Secret Santa backtracking derangements, UTF-8 capability tokens, and RFC 5545 local-midnight .ics reminders." />
+  <link rel="canonical" href="https://sunrain113.github.io/advent-ics-midnight-js/" />
+  <style>
+    :root {
+      --bg: #0f1c17;
+      --card: #162821;
+      --border: #264337;
+      --text: #f3efe6;
+      --muted: #b7c4bd;
+      --accent: #e7b56b;
+      --accent-dark: #211606;
+      --ok: #8fe3b3;
+      --err: #ff8c82;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #1b362b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1rem 3.5rem;
+    }
+    main { max-width: 980px; margin: 0 auto; }
+    header { margin-bottom: 1.75rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(231, 181, 107, 0.35);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: clamp(1.65rem, 3vw, 2.25rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .lead { color: var(--muted); max-width: 72ch; margin: 0 0 1.15rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .nav-links a {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(22, 40, 33, 0.85);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .nav-links a.primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 0.35rem; color: var(--accent); }
+    p.sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.75rem 0 0.35rem; }
+    textarea, input[type="text"], input[type="date"], input[type="number"] {
+      width: 100%;
+      background: #0d1814;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0.55rem 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    .row { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .row > div { flex: 1 1 130px; }
+    button {
+      margin-top: 0.85rem;
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: 0;
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.secondary {
+      background: #22392f;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .status { font-size: 0.85rem; margin-top: 0.65rem; min-height: 1.2rem; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.85rem; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    code.token { font-family: var(--mono); font-size: 0.78rem; color: var(--ok); word-break: break-all; }
+    pre {
+      background: #0d1814;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      overflow-x: auto;
+      max-height: 220px;
+      color: #d6e4dd;
+      margin: 0.85rem 0 0;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge">MIT Open Source · v1.2.0 · Zero Dependencies</div>
+      <h1>advent-ics-midnight-js Interactive Playground</h1>
+      <p class="lead">
+        Pure client-side utilities powering
+        <a href="https://calendrieraventenligne.com/" style="color:var(--accent)">Calendrier Avent en Ligne</a>:
+        test constraint-aware Secret Santa backtracking draws with UTF-8 capability tokens, and inspect RFC 5545 local-midnight <code>.ics</code> reminders without sending data to any server.
+      </p>
+      <nav class="nav-links" aria-label="Production tools and source links">
+        <a class="primary" href="https://calendrieraventenligne.com/secret-santa">Open Secret Santa Generator (FR)</a>
+        <a href="https://calendrieraventenligne.com/carte-noel-musicale">Musical Greeting &amp; QR Sticker Studio</a>
+        <a href="https://calendrieraventenligne.com/">24-Door Advent Calendar Builder</a>
+        <a href="https://github.com/sunrain113/advent-ics-midnight-js/releases/tag/v1.2.0">GitHub v1.2.0 (MIT)</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="santa-heading">
+        <h2 id="santa-heading">1. Zero-DB Secret Santa Solver &amp; Capability Tokens</h2>
+        <p class="sub">
+          Runs backtracking derangement + UTF-8 Base64URL encoding locally so WhatsApp reveal links work even with French accents.
+          Live FR tool: <a href="https://calendrieraventenligne.com/secret-santa" style="color:var(--accent)">/secret-santa</a>.
+        </p>
+
+        <label for="participants">Participants (one per line or comma-separated)</label>
+        <textarea id="participants" rows="3">Camille, Lucas, Chloé, Théo, Manon, Hugo</textarea>
+
+        <label for="exclusions">Excluded Pairs (one pair per line: Name A - Name B)</label>
+        <textarea id="exclusions" rows="2">Camille - Lucas
+Chloé - Théo</textarea>
+
+        <button id="run-draw" type="button">Run Constrained Draw</button>
+        <div id="draw-status" class="status" role="status" aria-live="polite"></div>
+
+        <table>
+          <thead>
+            <tr><th>Giver</th><th>UTF-8 Capability Token</th><th>Test</th></tr>
+          </thead>
+          <tbody id="draw-rows"></tbody>
+        </table>
+
+        <div id="reveal-box" class="status ok" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="ics-heading">
+        <h2 id="ics-heading">2. Local-Midnight RFC 5545 <code>.ics</code> Builder</h2>
+        <p class="sub">
+          Floating <code>VALUE=DATE</code> events trigger morning <code>VALARM</code> notifications in each recipient's local timezone with zero server cron.
+          Built for <a href="https://calendrieraventenligne.com/" style="color:var(--accent)">calendrieraventenligne.com</a> &amp; <a href="https://calendrieraventenligne.com/carte-noel-musicale" style="color:var(--accent)">/carte-noel-musicale</a>.
+        </p>
+
+        <label for="ics-title">Calendar Title</label>
+        <input id="ics-title" type="text" value="Calendrier de l'Avent — Équipe &amp; Amis" />
+
+        <div class="row">
+          <div>
+            <label for="ics-start">Start Date</label>
+            <input id="ics-start" type="date" value="2026-12-01" />
+          </div>
+          <div>
+            <label for="ics-count">Doors (1–25)</label>
+            <input id="ics-count" type="number" min="1" max="25" value="7" />
+          </div>
+          <div>
+            <label for="ics-hour">Alarm Hour</label>
+            <input id="ics-hour" type="number" min="0" max="23" value="9" />
+          </div>
+        </div>
+
+        <button id="build-ics" type="button">Generate .ics Output</button>
+        <button id="download-ics" class="secondary" type="button">Download .ics</button>
+        <pre id="ics-preview"></pre>
+      </section>
+    </div>
+
+    <footer>
+      Extracted from <a href="https://calendrieraventenligne.com/">Calendrier Avent en Ligne</a> ·
+      <a href="https://calendrieraventenligne.com/secret-santa">Secret Santa en ligne sans e-mail</a> ·
+      <a href="https://calendrieraventenligne.com/carte-noel-musicale">Carte de Noël musicale QR</a> ·
+      MIT Source on <a href="https://github.com/sunrain113/advent-ics-midnight-js">GitHub</a>
+    </footer>
+  </main>
+
+  <script>
+    const utf8 = new TextEncoder();
+    const decoder = new TextDecoder();
+
+    function encodeCapabilityToken(payload) {
+      const bytes = utf8.encode(JSON.stringify(payload));
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeCapabilityToken(token) {
+      let b64 = String(token).trim().replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(decoder.decode(bytes));
+    }
+
+    function solveSecretSantaDraw(names, exclusions = [], rng = Math.random) {
+      const cleanNames = names.map((s) => s.trim()).filter(Boolean);
+      const seen = new Set();
+      for (const name of cleanNames) {
+        const k = name.toLowerCase();
+        if (seen.has(k)) throw new RangeError(`Duplicate participant: "${name}"`);
+        seen.add(k);
+      }
+      const n = cleanNames.length;
+      if (n < 2) throw new RangeError('Add at least 2 participants');
+
+      const blocked = new Set();
+      for (const [aRaw, bRaw] of exclusions) {
+        const a = String(aRaw || '').trim();
+        const b = String(bRaw || '').trim();
+        if (a && b && a !== b) {
+          blocked.add(`${a}\0${b}`);
+          blocked.add(`${b}\0${a}`);
+        }
+      }
+
+      const order = cleanNames
+        .map((giver) => ({
+          giver,
+          deg: cleanNames.filter((r) => r !== giver && !blocked.has(`${giver}\0${r}`)).length,
+        }))
+        .sort((a, b) => a.deg - b.deg)
+        .map((e) => e.giver);
+
+      const used = new Set();
+      const chosen = new Array(n);
+      function backtrack(pos) {
+        if (pos === n) return true;
+        const giver = order[pos];
+        const candidates = cleanNames.filter((c) => !used.has(c) && c !== giver && !blocked.has(`${giver}\0${c}`));
+        for (let i = candidates.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+        }
+        for (const c of candidates) {
+          used.add(c);
+          chosen[pos] = c;
+          if (backtrack(pos + 1)) return true;
+          used.delete(c);
+        }
+        return false;
+      }
+
+      if (!backtrack(0)) throw new Error('Unsatisfiable exclusions — remove one forbidden pair.');
+      const map = new Map();
+      for (let i = 0; i < n; i++) map.set(order[i], chosen[i]);
+      return cleanNames.map((giver) => ({ giver, receiver: map.get(giver) }));
+    }
+
+    function escapeIcsText(text) {
+      return String(text ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+    }
+
+    function foldIcsLine(line, maxOctets = 75) {
+      if (utf8.encode(line).length <= maxOctets) return line;
+      const chunks = [];
+      let cur = '';
+      let curBytes = 0;
+      for (const ch of line) {
+        const b = utf8.encode(ch).length;
+        const limit = chunks.length === 0 ? maxOctets : maxOctets - 1;
+        if (curBytes + b > limit && cur.length > 0) {
+          chunks.push(cur);
+          cur = ch;
+          curBytes = b;
+        } else {
+          cur += ch;
+          curBytes += b;
+        }
+      }
+      if (cur) chunks.push(cur);
+      return chunks.join('\r\n ');
+    }
+
+    function buildDailyAdventIcs({ title, startDate, count, alarmHour }) {
+      const [y, m, d] = startDate.split('-').map(Number);
+      const pad = (n) => String(n).padStart(2, '0');
+      const hh = pad(Math.max(0, Math.min(23, Number(alarmHour) || 9)));
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        foldIcsLine('PRODID:-//Calendrier Avent en Ligne//Advent ICS//FR'),
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+      ];
+      for (let i = 0; i < count; i++) {
+        const dt = new Date(y, m - 1, d + i, 0, 0, 0, 0);
+        const ymd = `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}`;
+        const summary = escapeIcsText(`${title} — Jour ${i + 1}`);
+        const url = 'https://calendrieraventenligne.com/';
+        lines.push(
+          'BEGIN:VEVENT',
+          foldIcsLine(`UID:advent-day-${i + 1}-${ymd}@calendrieraventenligne.com`),
+          `DTSTART;VALUE=DATE:${ymd}`,
+          foldIcsLine(`SUMMARY:${summary}`),
+          foldIcsLine(`DESCRIPTION:${escapeIcsText(`Ouvrir la case ${i + 1} : ${url}`)}`),
+          foldIcsLine(`URL:${url}`),
+          'BEGIN:VALARM',
+          `TRIGGER;VALUE=DURATION:PT${hh}H`,
+          'ACTION:DISPLAY',
+          foldIcsLine(`DESCRIPTION:${summary}`),
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      }
+      lines.push('END:VCALENDAR');
+      return `${lines.join('\r\n')}\r\n`;
+    }
+
+    function renderDraw() {
+      const statusEl = document.getElementById('draw-status');
+      const rowsEl = document.getElementById('draw-rows');
+      const revealEl = document.getElementById('reveal-box');
+      revealEl.textContent = '';
+      rowsEl.textContent = '';
+
+      const rawNames = document.getElementById('participants').value.split(/[\n,]+/);
+      const exclusions = document.getElementById('exclusions').value
+        .split('\n')
+        .map((line) => line.split(/[-–—>]+/).map((s) => s.trim()))
+        .filter((pair) => pair.length >= 2 && pair[0] && pair[1]);
+
+      try {
+        const pairs = solveSecretSantaDraw(rawNames, exclusions);
+        statusEl.className = 'status ok';
+        statusEl.textContent = `Solved ${pairs.length} valid assignments cleanly (0 self-draws, 0 constraint conflicts).`;
+        for (const pair of pairs) {
+          const token = encodeCapabilityToken({ g: pair.giver, r: pair.receiver, v: 1 });
+          const tr = document.createElement('tr');
+          const tdG = document.createElement('td');
+          tdG.textContent = pair.giver;
+          const tdT = document.createElement('td');
+          const code = document.createElement('code');
+          code.className = 'token';
+          code.textContent = token;
+          tdT.appendChild(code);
+          const tdB = document.createElement('td');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'secondary';
+          btn.style.marginTop = '0';
+          btn.style.padding = '0.25rem 0.55rem';
+          btn.textContent = 'Decode';
+          btn.addEventListener('click', () => {
+            const decoded = decodeCapabilityToken(token);
+            revealEl.textContent = `Token decoded: ${decoded.g} offers a gift to ${decoded.r}`;
+          });
+          tdB.appendChild(btn);
+          tr.append(tdG, tdT, tdB);
+          rowsEl.appendChild(tr);
+        }
+      } catch (err) {
+        statusEl.className = 'status err';
+        statusEl.textContent = err.message;
+      }
+    }
+
+    function renderIcs() {
+      const title = document.getElementById('ics-title').value.trim() || "Calendrier de l'Avent";
+      const startDate = document.getElementById('ics-start').value || '2026-12-01';
+      const count = Math.max(1, Math.min(25, Number(document.getElementById('ics-count').value) || 7));
+      const alarmHour = Number(document.getElementById('ics-hour').value) || 9;
+      const ics = buildDailyAdventIcs({ title, startDate, count, alarmHour });
+      document.getElementById('ics-preview').textContent = ics;
+      return ics;
+    }
+
+    document.getElementById('run-draw').addEventListener('click', renderDraw);
+    document.getElementById('build-ics').addEventListener('click', renderIcs);
+    document.getElementById('download-ics').addEventListener('click', () => {
+      const blob = new Blob([renderIcs()], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'calendrier-avent-rappels.ics';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    renderDraw();
+    renderIcs();
+  </script>
+</body>
+</html>

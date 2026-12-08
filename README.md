@@ -1,5 +1,7 @@
 # advent-ics-midnight-js
 
+> **Live interactive demo:** [Zero-DB Secret Santa & Midnight `.ics` Playground](https://sunrain113.github.io/advent-ics-midnight-js/)
+
 Tiny, zero-dependency vanilla JavaScript utilities for:
 1. **Timezone-safe local-midnight door unlocks** (`parseIsoDate`, `computeDoorUnlockState`) with automatic past-date catch-up when a countdown starts mid-month or spans year boundaries.
 2. **RFC 5545 `.ics` daily reminder generation** (`escapeIcsText`, `foldIcsLine`, `buildDailyAdventIcs`) with CRLF line endings, UTF-8-safe 75-octet line folding, and morning `VALARM` triggers compatible with Apple Calendar, Google Calendar, and Outlook.
