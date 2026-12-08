@@ -5,12 +5,16 @@ Tiny, zero-dependency vanilla JavaScript utilities for:
 2. **RFC 5545 `.ics` daily reminder generation** (`escapeIcsText`, `foldIcsLine`, `buildDailyAdventIcs`) with CRLF line endings, UTF-8-safe 75-octet line folding, and morning `VALARM` triggers compatible with Apple Calendar, Google Calendar, and Outlook.
 3. **Split free/paid credit pre-check** (`canStartPaidAction`) so zero-balance guests see an instant explanation instead of waiting on a slow `401` round-trip.
 4. **Delegated capture-phase `<audio>` playback mutex** (`attachAudioMutex`) so multiple lazy-loaded `preload="none"` audio previews never play over each other.
+5. **Constraint-aware Secret Santa derangement solver & UTF-8 capability tokens** (`solveSecretSantaDraw`, `encodeCapabilityToken`, `decodeCapabilityToken`) for zero-database draw links sent over WhatsApp without collecting participant emails.
+6. **Main-thread yielding helper** (`yieldToMain`) via `scheduler.yield()` + timeout fallback so Canvas PNG / QR sticker exports keep INP low.
 
 ## Used in Production
 
-Extracted from the core browser utilities powering **[Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** — a free, no-signup French online Advent calendar & countdown studio.
+Extracted from the core browser utilities powering **[Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** — a free, no-signup French online Advent calendar, Secret Santa, and musical holiday greeting studio.
 
-Related guides & comparisons:
+Related pages & guides:
+- [Tirage au sort Secret Santa en ligne sans e-mail](https://calendrieraventenligne.com/secret-santa)
+- [Carte de Noël musicale personnalisée & étiquette QR à imprimer](https://calendrieraventenligne.com/carte-noel-musicale)
 - [Idées de 24 cases pour un calendrier de l'Avent en ligne](https://calendrieraventenligne.com/idees-cases)
 - [Calendrier de l'Avent collaboratif entre amis](https://calendrieraventenligne.com/entre-amis)
 - [Comparatif des outils de calendrier de l'Avent en ligne (2026)](https://calendrieraventenligne.com/comparatif)
@@ -25,6 +29,10 @@ const {
   buildDailyAdventIcs,
   canStartPaidAction,
   attachAudioMutex,
+  solveSecretSantaDraw,
+  encodeCapabilityToken,
+  decodeCapabilityToken,
+  yieldToMain,
 } = require('./index.js');
 
 // 1. Check which doors are open right now in the recipient's local timezone
@@ -49,6 +57,17 @@ const gate = canStartPaidAction({ meLoaded: true, paidCredits: 0, cost: 5 });
 
 // 4. Coordinate multiple lazy <audio preload="none"> previews inside a root node
 // const detach = attachAudioMutex(document.querySelector('#studio-root'));
+
+// 5. Run a Secret Santa draw with couple exclusions and build UTF-8 reveal links
+const draw = solveSecretSantaDraw(
+  ['Camille', 'Lucas', 'Sarah', 'Hugo', 'Léa', 'Théo'],
+  [['Camille', 'Lucas'], ['Sarah', 'Hugo']],
+);
+const token = encodeCapabilityToken({ g: draw[0].giver, t: draw[0].receiver, org: 'Noël' });
+const decoded = decodeCapabilityToken(token);
+
+// 6. Yield to main thread before offscreen Canvas QR/PNG export
+await yieldToMain();
 ```
 
 ## Run Tests
@@ -57,7 +76,7 @@ const gate = canStartPaidAction({ meLoaded: true, paidCredits: 0, cost: 5 });
 node test.js
 ```
 
-Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-December catch-up unlocking, Dec-to-Jan year rollovers, custom `7`/`12`/`24`/`25` counts, RFC 5545 text escaping + UTF-8 octet folding + `CRLF` line endings, invalid date rejection, split credit pre-checks (`canStartPaidAction`), and capture-phase `<audio>` playback mutual exclusion (`attachAudioMutex`).
+Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-December catch-up unlocking, Dec-to-Jan year rollovers, custom `7`/`12`/`24`/`25` counts, RFC 5545 text escaping + UTF-8 octet folding + `CRLF` line endings, invalid date rejection, split credit pre-checks (`canStartPaidAction`), capture-phase `<audio>` playback mutual exclusion (`attachAudioMutex`), constraint-aware Secret Santa derangements (`solveSecretSantaDraw`), French UTF-8 capability tokens, and `yieldToMain()`.
 
 ## License
 

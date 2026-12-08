@@ -9,6 +9,10 @@ const {
   buildDailyAdventIcs,
   canStartPaidAction,
   attachAudioMutex,
+  solveSecretSantaDraw,
+  encodeCapabilityToken,
+  decodeCapabilityToken,
+  yieldToMain,
 } = require('./index.js');
 
 // 1. Exact local-midnight unlock boundary (23:59:59 locked vs 00:00:00 unlocked)
@@ -166,4 +170,57 @@ for (const count of [7, 12, 24, 25]) {
   assert.throws(() => attachAudioMutex(null), TypeError);
 }
 
-console.log('All 8 advent-ics-midnight-js test groups passed.');
+// 9. Constraint-aware Secret Santa derangement solver (solveSecretSantaDraw)
+{
+  const names = ['Camille', 'Lucas', 'Sarah', 'Hugo', 'Léa', 'Théo'];
+  const exclusions = [
+    ['Camille', 'Lucas'],
+    ['Sarah', 'Hugo'],
+  ];
+  const pairs = solveSecretSantaDraw(names, exclusions);
+  assert.equal(pairs.length, names.length);
+
+  const givers = new Set(pairs.map((p) => p.giver));
+  const receivers = new Set(pairs.map((p) => p.receiver));
+  assert.equal(givers.size, names.length);
+  assert.equal(receivers.size, names.length);
+
+  for (const { giver, receiver } of pairs) {
+    assert.notEqual(giver, receiver, 'No participant can draw themselves');
+    assert.ok(
+      !(
+        (giver === 'Camille' && receiver === 'Lucas') ||
+        (giver === 'Lucas' && receiver === 'Camille') ||
+        (giver === 'Sarah' && receiver === 'Hugo') ||
+        (giver === 'Hugo' && receiver === 'Sarah')
+      ),
+      `Exclusion violated: ${giver} -> ${receiver}`,
+    );
+  }
+
+  // Tight impossible graph throws a clear Error
+  assert.throws(
+    () =>
+      solveSecretSantaDraw(
+        ['Alice', 'Bob', 'Claire'],
+        [
+          ['Alice', 'Bob'],
+          ['Alice', 'Claire'],
+        ],
+      ),
+    /Unsatisfiable Secret Santa constraints/,
+  );
+  assert.throws(() => solveSecretSantaDraw(['Alice', 'alice']), RangeError);
+}
+
+// 10. UTF-8 URL-safe capability token round-trip (French accents) + yieldToMain
+(async () => {
+  const payload = { g: 'Chloé', t: 'Noël & Cœur ❤️', org: 'Équipe Café', b: '10 €' };
+  const token = encodeCapabilityToken(payload);
+  assert.ok(/^[A-Za-z0-9_-]+$/.test(token), 'Capability token must be URL-safe without padding');
+  assert.deepEqual(decodeCapabilityToken(token), payload);
+  assert.throws(() => decodeCapabilityToken(''), TypeError);
+
+  await yieldToMain();
+  console.log('All 10 advent-ics-midnight-js test groups passed.');
+})();

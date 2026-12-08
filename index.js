@@ -252,6 +252,169 @@ function attachAudioMutex(root) {
   };
 }
 
+/**
+ * Solve a Secret Santa (no-self-draw) derangement under symmetric exclusion pairs.
+ * Runs a fast Fisher-Yates pass first and falls back to constraint backtracking for tight graphs.
+ *
+ * @param {string[]} names - Distinct participant names (>= 2).
+ * @param {Array<[string, string]>} [exclusions=[]] - Symmetric forbidden giver/receiver pairs.
+ * @param {() => number} [rng=Math.random] - Uniform [0, 1) random generator.
+ * @returns {Array<{giver: string, receiver: string}>}
+ */
+function solveSecretSantaDraw(names, exclusions = [], rng = Math.random) {
+  if (!Array.isArray(names)) {
+    throw new TypeError('Expected names to be an array of participant strings');
+  }
+  if (typeof rng !== 'function') {
+    throw new TypeError('Expected rng to be a function');
+  }
+  const cleanNames = names.map((n) => String(n ?? '').trim()).filter(Boolean);
+  const lowerSeen = new Set();
+  for (const name of cleanNames) {
+    const key = name.toLowerCase();
+    if (lowerSeen.has(key)) {
+      throw new RangeError(`Duplicate participant name: "${name}"`);
+    }
+    lowerSeen.add(key);
+  }
+  const n = cleanNames.length;
+  if (n < 2) {
+    throw new RangeError(`Need at least 2 distinct participants for Secret Santa, got ${n}`);
+  }
+
+  const blocked = new Set();
+  if (Array.isArray(exclusions)) {
+    for (const pair of exclusions) {
+      if (!Array.isArray(pair) || pair.length < 2) continue;
+      const a = String(pair[0] ?? '').trim();
+      const b = String(pair[1] ?? '').trim();
+      if (a && b && a !== b) {
+        blocked.add(`${a}\0${b}`);
+        blocked.add(`${b}\0${a}`);
+      }
+    }
+  }
+
+  for (let attempt = 0; attempt < 500; attempt++) {
+    const receivers = cleanNames.slice();
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = receivers[i];
+      receivers[i] = receivers[j];
+      receivers[j] = tmp;
+    }
+    let valid = true;
+    for (let k = 0; k < n; k++) {
+      if (cleanNames[k] === receivers[k] || blocked.has(`${cleanNames[k]}\0${receivers[k]}`)) {
+        valid = false;
+        break;
+      }
+    }
+    if (valid) {
+      return cleanNames.map((giver, idx) => ({ giver, receiver: receivers[idx] }));
+    }
+  }
+
+  // Sort most-constrained givers first so backtracking resolves tight bipartite graphs quickly
+  const order = cleanNames
+    .map((giver) => ({
+      giver,
+      options: cleanNames.filter((r) => r !== giver && !blocked.has(`${giver}\0${r}`)),
+    }))
+    .sort((a, b) => a.options.length - b.options.length)
+    .map((entry) => entry.giver);
+
+  const used = new Set();
+  const assignments = new Array(n);
+
+  function backtrack(pos) {
+    if (pos === n) return true;
+    const giver = order[pos];
+    const candidates = cleanNames.filter((c) => !used.has(c) && c !== giver && !blocked.has(`${giver}\0${c}`));
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = candidates[i];
+      candidates[i] = candidates[j];
+      candidates[j] = tmp;
+    }
+    for (const candidate of candidates) {
+      used.add(candidate);
+      assignments[pos] = candidate;
+      if (backtrack(pos + 1)) return true;
+      used.delete(candidate);
+    }
+    return false;
+  }
+
+  if (!backtrack(0)) {
+    throw new Error('Unsatisfiable Secret Santa constraints: no valid assignment exists for these exclusions');
+  }
+
+  const byGiver = new Map();
+  for (let i = 0; i < n; i++) {
+    byGiver.set(order[i], assignments[i]);
+  }
+  return cleanNames.map((giver) => ({ giver, receiver: byGiver.get(giver) }));
+}
+
+/**
+ * Encode any JSON-serializable payload as a UTF-8 URL-safe Base64 token (zero database needed).
+ * Preserves accented French strings such as `Chloé`, `Noël`, `Cœur`.
+ *
+ * @param {unknown} payload
+ * @returns {string}
+ */
+function encodeCapabilityToken(payload) {
+  const json = JSON.stringify(payload);
+  const bytes = new TextEncoder().encode(json);
+  if (typeof btoa === 'function') {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  return Buffer.from(bytes).toString('base64url');
+}
+
+/**
+ * Decode a URL-safe UTF-8 Base64 capability token created by `encodeCapabilityToken`.
+ *
+ * @param {string} token
+ * @returns {unknown}
+ */
+function decodeCapabilityToken(token) {
+  if (typeof token !== 'string' || !token.trim()) {
+    throw new TypeError('Expected non-empty capability token string');
+  }
+  let base64 = token.trim().replace(/-/g, '+').replace(/_/g, '/');
+  while (base64.length % 4) base64 += '=';
+  let bytes;
+  if (typeof atob === 'function') {
+    const bin = atob(base64);
+    bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+  } else {
+    bytes = new Uint8Array(Buffer.from(base64, 'base64'));
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+/**
+ * Yield control back to the browser main thread using `scheduler.yield()` when available,
+ * with a `setTimeout(..., 0)` fallback for INP-safe Canvas PNG / QR generation.
+ *
+ * @returns {Promise<void>}
+ */
+function yieldToMain() {
+  if (typeof globalThis !== 'undefined' && globalThis.scheduler && typeof globalThis.scheduler.yield === 'function') {
+    return globalThis.scheduler.yield();
+  }
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
 module.exports = {
   parseIsoDate,
   formatLocalIsoDate,
@@ -261,4 +424,8 @@ module.exports = {
   buildDailyAdventIcs,
   canStartPaidAction,
   attachAudioMutex,
+  solveSecretSantaDraw,
+  encodeCapabilityToken,
+  decodeCapabilityToken,
+  yieldToMain,
 };
