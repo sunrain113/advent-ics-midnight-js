@@ -72,6 +72,13 @@ const decoded = decodeCapabilityToken(token);
 await yieldToMain();
 ```
 
+## Interactive Playgrounds & Live Snippets
+
+- **GitHub Pages Sandbox:** https://sunrain113.github.io/advent-ics-midnight-js/
+- **GitHub Public Gist (Fisher-Yates + MRV Solver & UTF-8 `#r=` Token Codec):** https://gist.github.com/sunrain113/f3866c0081debefb2c83c3f68b36c9f5
+- **CodePen Interactive Sandbox:** https://codepen.io/Jack-Song/pen/PwmvZpr
+- **JSFiddle Interactive Sandbox:** https://jsfiddle.net/gLpkzn1h/
+
 ## Run Tests
 
 ```bash
