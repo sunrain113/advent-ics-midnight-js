@@ -1,5 +1,7 @@
 # advent-ics-midnight-js
 
+> **[馃摌 Read the Docs](https://advent-ics-midnight-js.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/advent-ics-midnight-js)** 路 **[馃寪 GitHub Pages Playground](https://sunrain113.github.io/advent-ics-midnight-js/)** 路 **[馃巹 Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** <!-- TIER2_TOP_BAR -->
+
 > **Live interactive demo:** [Zero-DB Secret Santa & Midnight `.ics` Playground](https://sunrain113.github.io/advent-ics-midnight-js/)
 
 Tiny, zero-dependency vanilla JavaScript utilities for:
@@ -86,6 +88,31 @@ node test.js
 ```
 
 Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-December catch-up unlocking, Dec-to-Jan year rollovers, custom `7`/`12`/`24`/`25` counts, RFC 5545 text escaping + UTF-8 octet folding + `CRLF` line endings, invalid date rejection, split credit pre-checks (`canStartPaidAction`), capture-phase `<audio>` playback mutual exclusion (`attachAudioMutex`), constraint-aware Secret Santa derangements (`solveSecretSantaDraw`), French UTF-8 capability tokens, and `yieldToMain()`.
+
+<!-- TIER2_MIRRORS_START -->
+## Documentation, Permanent DOI & Interactive Mirrors
+
+- **Technical Documentation (Read the Docs):** [advent-ics-midnight-js.readthedocs.io/en/latest/](https://advent-ics-midnight-js.readthedocs.io/en/latest/)
+- **Citable Software Archive (CERN Zenodo):** [Record `25320159` 鈥?DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)
+- **JSR Registry (`@sunrain113/advent-ics-midnight-js`):** [jsr.io/@sunrain113/advent-ics-midnight-js](https://jsr.io/@sunrain113/advent-ics-midnight-js)
+- **GitHub Pages Secret Santa Derangement & `.ics` Playground:** [sunrain113.github.io/advent-ics-midnight-js/](https://sunrain113.github.io/advent-ics-midnight-js/)
+- **Open-Source Index:** [Black Duck Open Hub](https://openhub.net/p/advent-ics-midnight-js)
+- **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/f3866c0081debefb2c83c3f68b36c9f5) 路 [CodePen](https://codepen.io/Jack-Song/pen/PwmvZpr) 路 [JSFiddle](https://jsfiddle.net/gLpkzn1h/)
+
+### Citation (BibTeX)
+
+``bibtex
+@software{song_2026_advent_ics_midnight_js,
+  author       = {Song, Jack},
+  title        = {Advent Local-Midnight Unlock, Secret Santa Derangement & ICS Helpers (Vanilla JS)},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.2.1},
+  doi          = {10.5281/zenodo.25320159},
+  url          = {https://zenodo.org/records/25320159}
+}
+``
+<!-- TIER2_MIRRORS_END -->
 
 ## License
 
