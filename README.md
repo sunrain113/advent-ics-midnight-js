@@ -1,6 +1,6 @@
 # advent-ics-midnight-js
 
-> **[馃摌 Read the Docs](https://advent-ics-midnight-js.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/advent-ics-midnight-js)** 路 **[馃寪 GitHub Pages Playground](https://sunrain113.github.io/advent-ics-midnight-js/)** 路 **[馃巹 Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** <!-- TIER2_TOP_BAR -->
+> **[馃摌 Read the Docs](https://advent-ics-midnight-js.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/advent-ics-midnight-js)** 路 **[馃寪 GitHub Pages Playground](https://sunrain113.github.io/advent-ics-midnight-js/)** 路 **[馃巹 Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** 路 **[馃梻锔?Carrd](https://jacksong113.carrd.co/)** 路 **[馃敆 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
 
 > **Live interactive demo:** [Zero-DB Secret Santa & Midnight `.ics` Playground](https://sunrain113.github.io/advent-ics-midnight-js/)
 
@@ -98,6 +98,7 @@ Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-Dec
 - **GitHub Pages Secret Santa Derangement & `.ics` Playground:** [sunrain113.github.io/advent-ics-midnight-js/](https://sunrain113.github.io/advent-ics-midnight-js/)
 - **Open-Source Index:** [Black Duck Open Hub](https://openhub.net/p/advent-ics-midnight-js)
 - **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/f3866c0081debefb2c83c3f68b36c9f5) 路 [CodePen](https://codepen.io/Jack-Song/pen/PwmvZpr) 路 [JSFiddle](https://jsfiddle.net/gLpkzn1h/)
+- **Project Hubs:** [Carrd Portfolio](https://jacksong113.carrd.co/) 路 [Beacons Hub](https://beacons.ai/jacksong113)
 
 ### Citation (BibTeX)
 
