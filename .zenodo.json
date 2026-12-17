@@ -1,0 +1,31 @@
+{
+  "title": "advent-ics-midnight-js: Zero-Dependency Secret Santa Derangement Solver, Local-Midnight Unlocks, and Capability-Token ICS Helpers",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Song, Jack"
+    }
+  ],
+  "description": "<p>Zero-dependency vanilla JavaScript modules for account-free collaborative calendars and Secret Santa draws, featuring Fisher-Yates + MRV constraint derangement solving with pairwise exclusions, cross-runtime UTF-8 URL fragment capability tokens, local-timezone midnight unlock checks, and floating-time .ics reminder generation.</p><p>Live French web application: <a href=\"https://calendrieraventenligne.com/\">Calendrier Avent en Ligne</a> (<a href=\"https://calendrieraventenligne.com/secret-santa\">Secret Santa sans E-mail</a>, <a href=\"https://calendrieraventenligne.com/carte-noel-musicale\">Carte de Noel Musicale</a>, <a href=\"https://calendrieraventenligne.com/entreprise\">Calendrier Entreprise</a>).</p>",
+  "keywords": [
+    "javascript",
+    "derangement",
+    "constraint-solver",
+    "icalendar",
+    "vanilla-js",
+    "privacy"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://calendrieraventenligne.com/",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/sunrain113/advent-ics-midnight-js",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
