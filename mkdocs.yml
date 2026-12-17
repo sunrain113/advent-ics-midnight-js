@@ -1,14 +1,14 @@
-site_name: Advent ICS Midnight & Secret Santa Derangement JS
+﻿site_name: Advent ICS Midnight & Secret Santa Derangement JS
 site_description: Zero-dependency browser modules for local-midnight calendar unlocks, Fisher-Yates + MRV Secret Santa derangements with exclusions, UTF-8 capability tokens, and RFC 5545 ICS generation.
 repo_url: https://github.com/sunrain113/advent-ics-midnight-js
 repo_name: sunrain113/advent-ics-midnight-js
-docs_dir: .
+docs_dir: rtd-docs
 
 theme:
   name: readthedocs
 
 nav:
-  - Modules & API Reference: README.md
+  - Modules & API Reference: index.md
   - Calendrier Avent en Ligne: https://calendrieraventenligne.com/
   - Tirage Secret Santa sans E-mail: https://calendrieraventenligne.com/secret-santa
   - Carte de Noel Musicale & QR: https://calendrieraventenligne.com/carte-noel-musicale
