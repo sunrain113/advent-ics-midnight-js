@@ -1,6 +1,6 @@
 # advent-ics-midnight-js
 
-> **[馃摌 Read the Docs](https://advent-ics-midnight-js.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/advent-ics-midnight-js)** 路 **[馃寪 GitHub Pages Playground](https://sunrain113.github.io/advent-ics-midnight-js/)** 路 **[馃巹 Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** 路 **[馃梻锔?Carrd](https://jacksong113.carrd.co/)** 路 **[馃敆 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
+> **[📘 Read the Docs](https://advent-ics-midnight-js.readthedocs.io/en/latest/)** · **[🏛️ Zenodo DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)** · **[📦 JSR Package](https://jsr.io/@sunrain113/advent-ics-midnight-js)** · **[🤗 Hugging Face Space](https://huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox)** · **[🧱 Neocities Mirror](https://jacksong113.neocities.org/calendrier-avent-fr)** · **[🏔️ Codeberg Pages](https://jacksong.codeberg.page/advent-ics-midnight-js/)** · **[🧰 SourceForge](https://sourceforge.net/projects/advent-ics-midnight-js/)** · **[🌐 GitHub Pages Playground](https://sunrain113.github.io/advent-ics-midnight-js/)** · **[🎄 Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** · **[🗂️ Carrd](https://jacksong113.carrd.co/)** · **[🔗 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
 
 > **Live interactive demo:** [Zero-DB Secret Santa & Midnight `.ics` Playground](https://sunrain113.github.io/advent-ics-midnight-js/)
 
@@ -93,12 +93,15 @@ Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-Dec
 ## Documentation, Permanent DOI & Interactive Mirrors
 
 - **Technical Documentation (Read the Docs):** [advent-ics-midnight-js.readthedocs.io/en/latest/](https://advent-ics-midnight-js.readthedocs.io/en/latest/)
-- **Citable Software Archive (CERN Zenodo):** [Record `25320159` 鈥?DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)
+- **Citable Software Archive (CERN Zenodo):** [Record `25320159` — DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)
 - **JSR Registry (`@sunrain113/advent-ics-midnight-js`):** [jsr.io/@sunrain113/advent-ics-midnight-js](https://jsr.io/@sunrain113/advent-ics-midnight-js)
+- **Hugging Face Static Space (Secret Santa MRV & ICS Sandbox):** [huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox](https://huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox) ([Direct Static App](https://jacksong113-secret-santa-ics-sandbox.static.hf.space/index.html))
+- **Neocities Static Mirror:** [jacksong113.neocities.org/calendrier-avent-fr](https://jacksong113.neocities.org/calendrier-avent-fr)
 - **GitHub Pages Secret Santa Derangement & `.ics` Playground:** [sunrain113.github.io/advent-ics-midnight-js/](https://sunrain113.github.io/advent-ics-midnight-js/)
-- **Open-Source Index:** [Black Duck Open Hub](https://openhub.net/p/advent-ics-midnight-js)
-- **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/f3866c0081debefb2c83c3f68b36c9f5) 路 [CodePen](https://codepen.io/Jack-Song/pen/PwmvZpr) 路 [JSFiddle](https://jsfiddle.net/gLpkzn1h/)
-- **Project Hubs:** [Carrd Portfolio](https://jacksong113.carrd.co/) 路 [Beacons Hub](https://beacons.ai/jacksong113)
+- **Codeberg Mirror & Codeberg Pages:** [Codeberg Repository](https://codeberg.org/jacksong/advent-ics-midnight-js) · [Codeberg Pages Static Sandbox](https://jacksong.codeberg.page/advent-ics-midnight-js/)
+- **Open-Source Index:** [SourceForge](https://sourceforge.net/projects/advent-ics-midnight-js/) · [Black Duck Open Hub](https://openhub.net/p/advent-ics-midnight-js)
+- **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/f3866c0081debefb2c83c3f68b36c9f5) · [CodePen](https://codepen.io/Jack-Song/pen/PwmvZpr) · [JSFiddle](https://jsfiddle.net/gLpkzn1h/)
+- **Project Hubs:** [Carrd Portfolio](https://jacksong113.carrd.co/) · [Beacons Hub](https://beacons.ai/jacksong113)
 
 ### Citation (BibTeX)
 
