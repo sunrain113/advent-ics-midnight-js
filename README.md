@@ -1,6 +1,6 @@
 # advent-ics-midnight-js
 
-> **[📘 Read the Docs](https://advent-ics-midnight-js.readthedocs.io/en/latest/)** · **[🏛️ Zenodo DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)** · **[📦 JSR Package](https://jsr.io/@sunrain113/advent-ics-midnight-js)** · **[🤗 Hugging Face Space](https://huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox)** · **[🧱 Neocities Mirror](https://jacksong113.neocities.org/calendrier-avent-fr)** · **[🏔️ Codeberg Pages](https://jacksong.codeberg.page/advent-ics-midnight-js/)** · **[🧰 SourceForge](https://sourceforge.net/projects/advent-ics-midnight-js/)** · **[🌐 GitHub Pages Playground](https://sunrain113.github.io/advent-ics-midnight-js/)** · **[🎄 Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** · **[🗂️ Carrd](https://jacksong113.carrd.co/)** · **[🔗 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
+> **[📘 Read the Docs](https://advent-ics-midnight-js.readthedocs.io/en/latest/)** · **[🏛️ Zenodo DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)** · **[🗄️ Internet Archive](https://archive.org/details/advent-ics-midnight-js-v1.2.1)** · **[📦 JSR Package](https://jsr.io/@sunrain113/advent-ics-midnight-js)** · **[🤗 Hugging Face Space](https://huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox)** · **[🧱 Neocities Mirror](https://jacksong113.neocities.org/calendrier-avent-fr)** · **[🏔️ Codeberg Pages](https://jacksong.codeberg.page/advent-ics-midnight-js/)** · **[🧰 SourceForge](https://sourceforge.net/projects/advent-ics-midnight-js/)** · **[🌐 GitHub Pages Playground](https://sunrain113.github.io/advent-ics-midnight-js/)** · **[🎄 Calendrier Avent en Ligne](https://calendrieraventenligne.com/)** · **[🗂️ Carrd](https://jacksong113.carrd.co/)** · **[🔗 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
 
 > **Live interactive demo:** [Zero-DB Secret Santa & Midnight `.ics` Playground](https://sunrain113.github.io/advent-ics-midnight-js/)
 
@@ -94,6 +94,7 @@ Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-Dec
 
 - **Technical Documentation (Read the Docs):** [advent-ics-midnight-js.readthedocs.io/en/latest/](https://advent-ics-midnight-js.readthedocs.io/en/latest/)
 - **Citable Software Archive (CERN Zenodo):** [Record `25320159` — DOI `10.5281/zenodo.25320159`](https://zenodo.org/records/25320159)
+- **Internet Archive Release Snapshot (1.2.1):** [archive.org/details/advent-ics-midnight-js-v1.2.1](https://archive.org/details/advent-ics-midnight-js-v1.2.1)
 - **JSR Registry (`@sunrain113/advent-ics-midnight-js`):** [jsr.io/@sunrain113/advent-ics-midnight-js](https://jsr.io/@sunrain113/advent-ics-midnight-js)
 - **Hugging Face Static Space (Secret Santa MRV & ICS Sandbox):** [huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox](https://huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox) ([Direct Static App](https://jacksong113-secret-santa-ics-sandbox.static.hf.space/index.html))
 - **Neocities Static Mirror:** [jacksong113.neocities.org/calendrier-avent-fr](https://jacksong113.neocities.org/calendrier-avent-fr)
