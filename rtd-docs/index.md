@@ -99,6 +99,7 @@ Verifies local-midnight boundary transitions (`23:59:59` vs `00:00:00`), mid-Dec
 - **Hugging Face Static Space (Secret Santa MRV & ICS Sandbox):** [huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox](https://huggingface.co/spaces/jacksong113/secret-santa-ics-sandbox) ([Direct Static App](https://jacksong113-secret-santa-ics-sandbox.static.hf.space/index.html))
 - **Neocities Static Mirror:** [jacksong113.neocities.org/calendrier-avent-fr](https://jacksong113.neocities.org/calendrier-avent-fr)
 - **GitHub Pages Secret Santa Derangement & `.ics` Playground:** [sunrain113.github.io/advent-ics-midnight-js/](https://sunrain113.github.io/advent-ics-midnight-js/)
+- **Carte saisonnière :** [Carte de vœux 2027 gratuite, animée & musicale (PNG + QR)](https://calendrieraventenligne.com/carte-de-voeux-2027)
 - **Codeberg Mirror & Codeberg Pages:** [Codeberg Repository](https://codeberg.org/jacksong/advent-ics-midnight-js) · [Codeberg Pages Static Sandbox](https://jacksong.codeberg.page/advent-ics-midnight-js/)
 - **Open-Source Index:** [SourceForge](https://sourceforge.net/projects/advent-ics-midnight-js/) · [Black Duck Open Hub](https://openhub.net/p/advent-ics-midnight-js)
 - **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/f3866c0081debefb2c83c3f68b36c9f5) · [CodePen](https://codepen.io/Jack-Song/pen/PwmvZpr) · [JSFiddle](https://jsfiddle.net/gLpkzn1h/)
